@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Employee · Acme Trading SME Ltd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>/* =========================================================================
+   Payslip Management System — Design Tokens & Styles
+   Palette: deep ink navy + banknote green accent, cool neutral surface
+   Type: Inter (UI) / IBM Plex Mono (monetary figures — tabular numerals)
+   Signature: the "stub" card — a perforated payslip-edge motif used on
+   payslip previews, echoing a physical pay stub.
+   ========================================================================= */
+
+:root {
+  --ink: #14213d;
+  --ink-700: #1f3354;
+  --ink-600: #2a4267;
+  --accent: #2e7d5b;
+  --accent-600: #256b4c;
+  --accent-light: #e6f2ec;
+  --paper: #fbf8f2;
+  --danger: #c1432d;
+  --danger-light: #fbe9e5;
+  --warn: #b8862c;
+  --warn-light: #faf1e0;
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --gray-100: #eceff2;
+  --gray-200: #dde2e8;
+  --gray-300: #c7cdd4;
+  --gray-500: #8b94a1;
+  --gray-600: #5b6472;
+  --gray-800: #2a323d;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgba(20, 33, 61, 0.06), 0 4px 16px rgba(20, 33, 61, 0.06);
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-600); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4 { margin: 0 0 4px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- App shell --------------------------------------------------- */
+.app-shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 232px;
+  background: var(--ink);
+  color: #cfd9ec;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+}
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 0 6px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 18px;
+}
+.sidebar .brand .mark {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-weight: 700; color: #fff; font-size: 13px;
+}
+.sidebar nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.sidebar nav a {
+  color: #b9c4da;
+  text-decoration: none;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex; align-items: center; gap: 10px;
+}
+.sidebar nav a:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.sidebar nav a.active { background: var(--accent); color: #fff; }
+.sidebar .icon { width: 16px; text-align: center; opacity: 0.9; }
+.sidebar .sidebar-foot {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 14px; margin-top: 10px;
+}
+.sidebar .user-chip { display: flex; align-items: center; gap: 8px; padding: 4px 6px 10px; }
+.sidebar .user-chip .avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--ink-600); color: #fff; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.sidebar .user-chip .meta { line-height: 1.25; }
+.sidebar .user-chip .meta .name { color: #fff; font-size: 13px; font-weight: 600; }
+.sidebar .user-chip .meta .role { font-size: 11px; color: #93a1bd; text-transform: capitalize; }
+.sidebar form.logout button {
+  width: 100%; background: rgba(255,255,255,0.06); color: #d7deec;
+  border: none; padding: 8px 12px; border-radius: var(--radius-sm);
+  font-size: 13px; cursor: pointer; text-align: left;
+}
+.sidebar form.logout button:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 16px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.topbar h1 { font-size: 19px; }
+.topbar .sub { font-size: 12.5px; color: var(--gray-600); margin-top: 2px; }
+.content { padding: 26px 28px 60px; flex: 1; }
+
+/* ---------- Cards / stat tiles ------------------------------------------ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.card + .card { margin-top: 18px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.card-head h2 { font-size: 15.5px; }
+.card-head .desc { font-size: 12.5px; color: var(--gray-600); margin-top: 2px; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+@media (max-width: 980px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+.stat-tile {
+  background: var(--surface); border: 1px solid var(--gray-200); border-radius: var(--radius);
+  padding: 16px 18px; box-shadow: var(--shadow);
+}
+.stat-tile .label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gray-600); font-weight: 600; }
+.stat-tile .value { font-family: var(--font-mono); font-size: 24px; font-weight: 600; color: var(--ink); margin-top: 6px; }
+.stat-tile .value.accent { color: var(--accent-600); }
+
+/* ---------- Buttons ------------------------------------------------------ */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-ui); font-size: 13px; font-weight: 600;
+  padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid transparent;
+  cursor: pointer; text-decoration: none; line-height: 1.2;
+}
+.btn:hover { text-decoration: none; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-600); }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: var(--ink-700); }
+.btn-outline { background: var(--surface); color: var(--ink); border-color: var(--gray-300); }
+.btn-outline:hover { background: var(--gray-100); }
+.btn-danger { background: var(--surface); color: var(--danger); border-color: var(--danger); }
+.btn-danger:hover { background: var(--danger-light); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Forms --------------------------------------------------------- */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.form-grid.single { grid-template-columns: 1fr; }
+@media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 12.5px; font-weight: 600; color: var(--gray-800); }
+.field .hint { font-size: 11.5px; color: var(--gray-500); }
+input, select, textarea {
+  font-family: var(--font-ui); font-size: 13.5px; color: var(--ink);
+  padding: 9px 11px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm);
+  background: var(--surface); width: 100%;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+.form-actions { display: flex; gap: 10px; margin-top: 18px; }
+
+/* ---------- Tables --------------------------------------------------------- */
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--gray-600); font-weight: 700; padding: 0 14px 10px; border-bottom: 1px solid var(--gray-200);
+}
+tbody td { padding: 12px 14px; border-bottom: 1px solid var(--gray-100); font-size: 13.5px; vertical-align: middle; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--bg); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); }
+.table-empty { padding: 40px 10px; text-align: center; color: var(--gray-500); }
+.table-empty .icon { font-size: 26px; margin-bottom: 8px; }
+
+/* ---------- Badges / alerts ------------------------------------------------- */
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px;
+  border-radius: 100px; text-transform: uppercase; letter-spacing: 0.03em;
+}
+.badge-accent { background: var(--accent-light); color: var(--accent-600); }
+.badge-warn { background: var(--warn-light); color: var(--warn); }
+.badge-gray { background: var(--gray-100); color: var(--gray-600); }
+.badge-danger { background: var(--danger-light); color: var(--danger); }
+
+.alert { padding: 11px 14px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 16px; border: 1px solid transparent; }
+.alert-danger { background: var(--danger-light); color: var(--danger); border-color: #f0c4ba; }
+.alert-accent { background: var(--accent-light); color: var(--accent-600); border-color: #bfe0cf; }
+
+/* ---------- Pay Stub component (signature element) -------------------------
+   A literal echo of a paper payslip: warm paper surface, perforated edge
+   (punch-hole circles) separating the "stub" label strip from the body. */
+.stub {
+  background: var(--paper);
+  border: 1px solid #e6dfd0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+.stub .stub-strip {
+  background: var(--ink);
+  color: #cfe3d6;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 9px 18px;
+  display: flex; justify-content: space-between;
+}
+.stub .perforation {
+  height: 14px;
+  background-image: radial-gradient(circle, var(--bg) 3.5px, transparent 3.6px);
+  background-size: 16px 14px;
+  background-position: 8px center;
+  background-color: var(--paper);
+}
+.stub .stub-body { padding: 18px 22px 20px; }
+.stub .stub-row { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; font-size: 13px; }
+.stub .stub-row .lbl { color: var(--gray-600); }
+.stub .stub-row .val { font-family: var(--font-mono); font-weight: 600; }
+.stub .stub-net {
+  margin-top: 10px; padding-top: 12px; border-top: 1px dashed #d8cfb8;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.stub .stub-net .lbl { font-weight: 700; font-size: 13.5px; }
+.stub .stub-net .val { font-family: var(--font-mono); font-weight: 700; font-size: 20px; color: var(--accent-600); }
+
+/* ---------- Login page ------------------------------------------------------ */
+.login-wrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, var(--ink) 0%, var(--ink-700) 55%, var(--accent-600) 130%);
+  padding: 20px;
+}
+.login-card {
+  background: var(--surface); border-radius: 14px; width: 100%; max-width: 380px;
+  padding: 32px 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+.login-card .mark {
+  width: 42px; height: 42px; border-radius: 10px; background: var(--accent);
+  color: #fff; font-family: var(--font-mono); font-weight: 700; font-size: 16px;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+}
+.login-card h1 { font-size: 19px; }
+.login-card .sub { font-size: 13px; color: var(--gray-600); margin-bottom: 22px; }
+.login-card .field { margin-bottom: 14px; }
+.demo-box {
+  margin-top: 22px; background: var(--bg); border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm); padding: 12px 14px; font-size: 11.5px; color: var(--gray-600);
+}
+.demo-box .num { color: var(--ink); }
+.demo-box strong { color: var(--ink-700); }
+
+/* ---------- Misc ------------------------------------------------------------ */
+.page-actions { display: flex; gap: 10px; align-items: center; }
+.search-input { max-width: 280px; }
+.muted { color: var(--gray-600); }
+.notif-list { list-style: none; margin: 0; padding: 0; }
+.notif-list li { padding: 10px 0; border-bottom: 1px solid var(--gray-100); font-size: 13px; }
+.notif-list li:last-child { border-bottom: none; }
+.notif-list .time { display: block; font-size: 11px; color: var(--gray-500); margin-top: 2px; }
+
+.error-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; background: var(--bg); }
+.error-page .code { font-family: var(--font-mono); font-size: 42px; color: var(--gray-300); font-weight: 700; }
+
+@media (max-width: 860px) {
+  .app-shell { flex-direction: column; }
+  .sidebar { width: 100%; flex-direction: row; align-items: center; padding: 12px 16px; overflow-x: auto; }
+  .sidebar .brand { border-bottom: none; margin-bottom: 0; padding: 0 14px 0 0; }
+  .sidebar nav { flex-direction: row; }
+  .sidebar .sidebar-foot { display: none; }
+  .content { padding: 18px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+  <div class="brand"><span class="mark">PS</span><span>Acme Trading SME Ltd.</span></div>
+  <nav><a href="01_admin_dashboard.html" class=""><span class="icon">&#9632;</span> Dashboard</a>
+<a href="02_admin_employees.html" class="active"><span class="icon">&#128100;</span> Employees</a>
+<a href="04_admin_payroll.html" class=""><span class="icon">&#128176;</span> Payroll</a>
+<a href="06_admin_reports.html" class=""><span class="icon">&#128202;</span> Reports</a>
+</nav>
+  <div class="sidebar-foot">
+    <div class="user-chip">
+      <div class="avatar">AD</div>
+      <div class="meta"><div class="name">admin</div><div class="role">Administrator</div></div>
+    </div>
+    <form class="logout"><button type="button">Sign out</button></form>
+  </div>
+</aside>
+  <div class="main">
+    <div class="topbar">
+      <div><h1>Add Employee</h1><div class="sub">A portal login is created automatically (default password: employee123)</div></div>
+    </div>
+    <div class="content">
+      <div class="card" style="max-width:680px;">
+        <form>
+          <div class="form-grid">
+            <div class="field"><label>Employee Code</label><input type="text" placeholder="e.g. EMP-004" value="EMP-004"></div>
+            <div class="field"><label>Status</label><select><option>Active</option><option>Inactive</option></select></div>
+            <div class="field"><label>First Name</label><input type="text" placeholder="First name" value="Diana"></div>
+            <div class="field"><label>Last Name</label><input type="text" placeholder="Last name" value="Nkeng"></div>
+            <div class="field"><label>Email</label><input type="email" placeholder="email@example.com" value="diana.nkeng@example.com"></div>
+            <div class="field"><label>Date Joined</label><input type="date" value="2026-06-01"></div>
+            <div class="field"><label>Department</label><input type="text" placeholder="e.g. Marketing" value="Marketing"></div>
+            <div class="field"><label>Position</label><input type="text" placeholder="e.g. Sales Executive" value="Sales Executive"></div>
+            <div class="field"><label>Basic Monthly Salary (XAF)</label><input type="number" value="350000"></div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary">Add Employee</button>
+            <a href="02_admin_employees.html" class="btn btn-outline">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>
